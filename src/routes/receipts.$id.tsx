@@ -122,7 +122,6 @@ function DetailPage() {
         <h2 className="mb-2 text-sm font-semibold">Local</h2>
         <Row label="Created" value={fmtTimeAgo(r.created_at)} />
         <Row label="Stored" value="On device" />
-        <Row label="AI confidence" value={r.confidence_score != null ? `${Math.round(r.confidence_score * 100)}%` : null} />
       </section>
 
       <div className="mt-4 grid grid-cols-2 gap-2">
@@ -137,7 +136,7 @@ function DetailPage() {
           disabled={reprocessing || !r.image_local_key}
           className="flex items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium disabled:opacity-60"
         >
-          <RefreshCw className={`h-4 w-4 ${reprocessing ? "animate-spin" : ""}`} /> Reprocess AI
+          <RefreshCw className={`h-4 w-4 ${reprocessing ? "animate-spin" : ""}`} /> Reprocess
         </button>
         {imgUrl && (
           <a

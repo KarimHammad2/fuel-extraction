@@ -119,14 +119,6 @@ function ReviewPage() {
           <img src={imgUrl} alt="Receipt" className="w-full object-contain" style={{ maxHeight: "32vh" }} />
         </div>
       )}
-      {r.confidence_score != null && (
-        <div className="mb-3 flex items-center justify-between rounded-lg border border-border bg-card p-2 text-xs">
-          <span className="text-muted-foreground">AI confidence</span>
-          <span className={`font-semibold tabular-nums ${conf < 0.7 ? "text-warning-foreground" : "text-success"}`}>
-            {Math.round((r.confidence_score ?? 0) * 100)}%
-          </span>
-        </div>
-      )}
       <div className="grid grid-cols-2 gap-3">
         <div className="col-span-2">
           <Field label="Station" value={r.station_name ?? ""} onChange={set("station_name")} lowConfidence={low(conf)} />

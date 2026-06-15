@@ -72,7 +72,7 @@ function ScanPage() {
         } else {
           // Save without extraction; user can fill manually.
           extracted.image_local_key = imageKey;
-          setError(result.message ?? "AI extraction failed. You can enter fields manually.");
+          setError(result.message ?? "Extraction failed. You can enter fields manually.");
         }
       } else {
         extracted.image_local_key = imageKey;
@@ -139,7 +139,7 @@ function ScanPage() {
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/70 backdrop-blur-sm">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 <p className="mt-3 text-sm font-medium">
-                  {phase === "processing" ? "Enhancing image…" : "Analyzing receipt with AI…"}
+                  {phase === "processing" ? "Enhancing image…" : "Analyzing receipt…"}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">This usually takes under 10 seconds</p>
               </div>
@@ -169,7 +169,7 @@ function ScanPage() {
             </div>
             <h2 className="mt-3 text-base font-semibold">Capture a fuel receipt</h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              Hold steady. AI will extract station, fuel, quantity, and total automatically.
+              Hold steady. The app will extract station, fuel, quantity, and total automatically.
             </p>
           </div>
           <button
