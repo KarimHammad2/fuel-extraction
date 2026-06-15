@@ -1,0 +1,15 @@
+{
+  "name": "FuelScan",
+  "short_name": "FuelScan",
+  "description": "Scan fuel receipts and track spend, works offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f6fe0",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+  ]
+}
