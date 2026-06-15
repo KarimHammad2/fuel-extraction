@@ -14,7 +14,84 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      receipts: {
+        Row: {
+          address: string | null
+          confidence_score: number | null
+          created_at: string
+          currency: string | null
+          fuel_grade: string | null
+          fuel_type: string | null
+          id: string
+          image_url: string | null
+          local_id: string | null
+          merchant_phone: string | null
+          payment_method: string | null
+          quantity: number | null
+          receipt_date: string | null
+          receipt_number: string | null
+          receipt_time: string | null
+          station_name: string | null
+          sync_status: string
+          total_amount: number | null
+          unit_price: number | null
+          updated_at: string
+          vat_amount: number | null
+          vat_percentage: number | null
+          vehicle_registration: string | null
+        }
+        Insert: {
+          address?: string | null
+          confidence_score?: number | null
+          created_at?: string
+          currency?: string | null
+          fuel_grade?: string | null
+          fuel_type?: string | null
+          id?: string
+          image_url?: string | null
+          local_id?: string | null
+          merchant_phone?: string | null
+          payment_method?: string | null
+          quantity?: number | null
+          receipt_date?: string | null
+          receipt_number?: string | null
+          receipt_time?: string | null
+          station_name?: string | null
+          sync_status?: string
+          total_amount?: number | null
+          unit_price?: number | null
+          updated_at?: string
+          vat_amount?: number | null
+          vat_percentage?: number | null
+          vehicle_registration?: string | null
+        }
+        Update: {
+          address?: string | null
+          confidence_score?: number | null
+          created_at?: string
+          currency?: string | null
+          fuel_grade?: string | null
+          fuel_type?: string | null
+          id?: string
+          image_url?: string | null
+          local_id?: string | null
+          merchant_phone?: string | null
+          payment_method?: string | null
+          quantity?: number | null
+          receipt_date?: string | null
+          receipt_number?: string | null
+          receipt_time?: string | null
+          station_name?: string | null
+          sync_status?: string
+          total_amount?: number | null
+          unit_price?: number | null
+          updated_at?: string
+          vat_amount?: number | null
+          vat_percentage?: number | null
+          vehicle_registration?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
