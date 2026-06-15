@@ -56,7 +56,7 @@ export const extractReceipt = createServerFn({ method: "POST" })
             role: "user",
             content: [
               { type: "text", text: "Extract the fuel receipt fields from this image." },
-              { type: "image_url", image_url: { url: data.image_data_url } },
+              { type: "image", image: data.image_data_url },
             ],
           },
         ],
