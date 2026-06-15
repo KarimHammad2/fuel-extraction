@@ -2,13 +2,14 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Home, ScanLine, List, RefreshCw, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const items = [
+type NavItem = { to: "/" | "/receipts" | "/scan" | "/sync" | "/settings"; label: string; icon: typeof Home; primary?: boolean };
+const items: NavItem[] = [
   { to: "/", label: "Home", icon: Home },
   { to: "/receipts", label: "History", icon: List },
   { to: "/scan", label: "Scan", icon: ScanLine, primary: true },
   { to: "/sync", label: "Sync", icon: RefreshCw },
   { to: "/settings", label: "Settings", icon: Settings },
-] as const;
+];
 
 export function BottomNav() {
   const { pathname } = useLocation();
