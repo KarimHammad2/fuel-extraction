@@ -7,8 +7,6 @@ import { fmtDate, fmtMoney, fmtNum, fmtTimeAgo } from "@/lib/format";
 import { Trash2, Download, RefreshCw, Pencil } from "lucide-react";
 import { extractReceipt } from "@/lib/ai/extract.functions";
 import { blobToDataURL } from "@/lib/image";
-import { signReceiptImage } from "@/lib/storage/upload.functions";
-import { syncAll } from "@/lib/sync/syncEngine";
 
 export const Route = createFileRoute("/receipts/$id")({
   head: () => ({ meta: [{ title: "Receipt — FuelScan" }] }),
@@ -42,15 +40,6 @@ function DetailPage() {
           revoke = URL.createObjectURL(blob);
           setImgUrl(revoke);
           return;
-        }
-      }
-      if (rec?.image_url) {
-        // signed url for private bucket
-        try {
-          const { url } = await signReceiptImage({ data: { path: rec.image_url } });
-          setImgUrl(url);
-        } catch {
-          /* ignore */
         }
       }
     })();
@@ -97,12 +86,10 @@ function DetailPage() {
           merchant_phone: d.merchant_phone ?? r.merchant_phone,
           vehicle_registration: d.vehicle_registration ?? r.vehicle_registration,
           confidence_score: d.confidence_score,
-          sync_status: "pending",
           updated_at: new Date().toISOString(),
         };
         await putReceipt(updated);
         setR(updated);
-        void syncAll();
       }
     } finally {
       setReprocessing(false);
@@ -132,9 +119,9 @@ function DetailPage() {
       </section>
 
       <section className="mt-3 rounded-xl border border-border bg-card p-4">
-        <h2 className="mb-2 text-sm font-semibold">System</h2>
+        <h2 className="mb-2 text-sm font-semibold">Local</h2>
         <Row label="Created" value={fmtTimeAgo(r.created_at)} />
-        <Row label="Status" value={r.sync_status} />
+        <Row label="Stored" value="On device" />
         <Row label="AI confidence" value={r.confidence_score != null ? `${Math.round(r.confidence_score * 100)}%` : null} />
       </section>
 

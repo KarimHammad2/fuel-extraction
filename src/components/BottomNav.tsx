@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Home, ScanLine, List, RefreshCw, Settings } from "lucide-react";
+import { Home, ScanLine, List, HardDrive, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type NavItem = { to: "/" | "/receipts" | "/scan" | "/sync" | "/settings"; label: string; icon: typeof Home; primary?: boolean };
@@ -7,7 +7,7 @@ const items: NavItem[] = [
   { to: "/", label: "Home", icon: Home },
   { to: "/receipts", label: "History", icon: List },
   { to: "/scan", label: "Scan", icon: ScanLine, primary: true },
-  { to: "/sync", label: "Sync", icon: RefreshCw },
+  { to: "/sync", label: "Storage", icon: HardDrive },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 

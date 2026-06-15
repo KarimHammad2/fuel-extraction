@@ -4,7 +4,6 @@ import { AppShell } from "@/components/AppShell";
 import { deleteImage, deleteReceipt, getImage, getReceipt, putReceipt } from "@/lib/db/idb";
 import type { ReceiptData } from "@/lib/types";
 import { Check, Trash2, ScanLine, AlertTriangle } from "lucide-react";
-import { syncAll } from "@/lib/sync/syncEngine";
 
 export const Route = createFileRoute("/review/$id")({
   head: () => ({ meta: [{ title: "Review Receipt — FuelScan" }] }),
@@ -57,9 +56,25 @@ function ReviewPage() {
     let revoke: string | null = null;
     void (async () => {
       const rec = await getReceipt(id);
-      if (rec) setR(rec);
-      if (rec?.image_local_key) {
-        const blob = await getImage(rec.image_local_key);
+      const draftKey = `fuelscan:scan-draft:${id}`;
+      let draft: Partial<ReceiptData> | null = null;
+
+      if (typeof window !== "undefined") {
+        try {
+          const raw = window.sessionStorage.getItem(draftKey);
+          if (raw) {
+            draft = JSON.parse(raw) as Partial<ReceiptData>;
+            window.sessionStorage.removeItem(draftKey);
+          }
+        } catch {
+          // Ignore malformed draft payloads and fall back to IndexedDB.
+        }
+      }
+
+      const merged = draft ? { ...(rec ?? {}), ...draft } : rec;
+      if (merged) setR(merged as ReceiptData);
+      if (merged?.image_local_key) {
+        const blob = await getImage(merged.image_local_key);
         if (blob) {
           revoke = URL.createObjectURL(blob);
           setImgUrl(revoke);
@@ -87,8 +102,7 @@ function ReviewPage() {
   async function save() {
     if (!r) return;
     setSaving(true);
-    await putReceipt({ ...r, sync_status: "pending", updated_at: new Date().toISOString() });
-    void syncAll();
+    await putReceipt({ ...r, updated_at: new Date().toISOString() });
     void navigate({ to: "/receipts/$id", params: { id: r.id } });
   }
   async function discard() {

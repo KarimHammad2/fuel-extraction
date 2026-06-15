@@ -79,14 +79,23 @@ function ScanPage() {
       }
 
       const now = new Date().toISOString();
-      await putReceipt({
+      const receipt = {
         id,
         ...extracted,
         confidence_score: confidence,
         image_local_key: imageKey,
         created_at: now,
         updated_at: now,
-      });
+      };
+      await putReceipt(receipt);
+
+      if (typeof window !== "undefined" && aiEnabled) {
+        try {
+          window.sessionStorage.setItem(`fuelscan:scan-draft:${id}`, JSON.stringify(receipt));
+        } catch {
+          // Ignore storage limits; the receipt is already persisted in IndexedDB.
+        }
+      }
 
       void navigate({ to: "/review/$id", params: { id } });
     } catch (e) {

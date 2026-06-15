@@ -4,10 +4,8 @@ import { AppShell } from "@/components/AppShell";
 import { ReceiptCard } from "@/components/ReceiptCard";
 import { allReceipts } from "@/lib/db/idb";
 import type { ReceiptData } from "@/lib/types";
-import { fmtMoney, fmtNum, fmtTimeAgo } from "@/lib/format";
-import { useSyncStore } from "@/lib/stores/sync";
-import { ScanLine, History, RefreshCw, Fuel, Receipt, TrendingUp, CloudOff } from "lucide-react";
-import { syncAll } from "@/lib/sync/syncEngine";
+import { fmtMoney, fmtNum } from "@/lib/format";
+import { ScanLine, History, Fuel, Receipt, TrendingUp } from "lucide-react";
 import { ClientBootstrap } from "@/components/ClientBootstrap";
 
 export const Route = createFileRoute("/")({
@@ -47,7 +45,6 @@ function KPI({
 
 function Dashboard() {
   const [receipts, setReceipts] = useState<ReceiptData[]>([]);
-  const { lastSyncAt, pendingCount, isSyncing } = useSyncStore();
 
   useEffect(() => {
     let cancelled = false;
@@ -84,8 +81,6 @@ function Dashboard() {
           <KPI label="Total Spend" value={fmtMoney(stats.spend, currency)} Icon={TrendingUp} />
           <KPI label="Total Liters" value={`${fmtNum(stats.liters, 1)} L`} Icon={Fuel} />
           <KPI label="Today" value={fmtNum(stats.today, 0)} Icon={ScanLine} />
-          <KPI label="Pending Sync" value={fmtNum(pendingCount, 0)} Icon={CloudOff} tone="warning" />
-          <KPI label="Last Sync" value={isSyncing ? "Syncing…" : fmtTimeAgo(lastSyncAt)} Icon={RefreshCw} />
         </div>
 
         <div className="mt-5 grid grid-cols-3 gap-2">
@@ -101,14 +96,6 @@ function Dashboard() {
           >
             <History className="h-4 w-4" /> History
           </Link>
-          <button
-            onClick={() => void syncAll(true)}
-            disabled={isSyncing}
-            className="col-span-3 flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium transition disabled:opacity-60 active:scale-[0.98]"
-          >
-            <RefreshCw className={`h-4 w-4 ${isSyncing ? "animate-spin" : ""}`} />
-            {isSyncing ? "Syncing…" : "Sync now"}
-          </button>
         </div>
 
         <section className="mt-6">

@@ -1,23 +1,7 @@
 import type { ReceiptData } from "@/lib/types";
 import { Link } from "@tanstack/react-router";
 import { fmtDate, fmtMoney, fmtNum } from "@/lib/format";
-import { Fuel, CheckCircle2, CloudOff, AlertTriangle, Loader2 } from "lucide-react";
-
-function StatusPill({ status }: { status: ReceiptData["sync_status"] }) {
-  const map = {
-    synced: { label: "Synced", cls: "text-success bg-success/10 border-success/20", Icon: CheckCircle2 },
-    pending: { label: "Pending", cls: "text-warning-foreground bg-warning/15 border-warning/30", Icon: CloudOff },
-    uploading: { label: "Uploading", cls: "text-primary bg-primary/10 border-primary/20", Icon: Loader2 },
-    failed: { label: "Failed", cls: "text-destructive bg-destructive/10 border-destructive/20", Icon: AlertTriangle },
-  } as const;
-  const { label, cls, Icon } = map[status];
-  return (
-    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${cls}`}>
-      <Icon className={`h-3 w-3 ${status === "uploading" ? "animate-spin" : ""}`} />
-      {label}
-    </span>
-  );
-}
+import { Fuel } from "lucide-react";
 
 export function ReceiptCard({ r }: { r: ReceiptData }) {
   return (
@@ -41,7 +25,6 @@ export function ReceiptCard({ r }: { r: ReceiptData }) {
             {fmtDate(r.receipt_date ?? r.created_at)} · {r.fuel_type ?? "Fuel"} ·{" "}
             <span className="tabular-nums">{fmtNum(r.quantity, 2)} L</span>
           </span>
-          <StatusPill status={r.sync_status} />
         </div>
       </div>
     </Link>

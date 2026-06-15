@@ -11,12 +11,9 @@ export const Route = createFileRoute("/receipts/")({
   component: HistoryPage,
 });
 
-type StatusFilter = "all" | "synced" | "pending" | "failed";
-
 function HistoryPage() {
   const [all, setAll] = useState<ReceiptData[]>([]);
   const [q, setQ] = useState("");
-  const [status, setStatus] = useState<StatusFilter>("all");
   const [fuel, setFuel] = useState<string>("all");
   const [sort, setSort] = useState<"date_desc" | "date_asc" | "amount_desc">("date_desc");
 
@@ -50,7 +47,6 @@ function HistoryPage() {
           (r.fuel_type ?? "").toLowerCase().includes(s),
       );
     }
-    if (status !== "all") l = l.filter((r) => r.sync_status === status);
     if (fuel !== "all") l = l.filter((r) => r.fuel_type === fuel);
     l = [...l].sort((a, b) => {
       if (sort === "amount_desc") return (b.total_amount ?? 0) - (a.total_amount ?? 0);
@@ -59,7 +55,7 @@ function HistoryPage() {
       return sort === "date_asc" ? da - db : db - da;
     });
     return l;
-  }, [all, q, status, fuel, sort]);
+  }, [all, q, fuel, sort]);
 
   return (
     <AppShell title="Receipts">
@@ -74,16 +70,6 @@ function HistoryPage() {
           />
         </div>
         <div className="flex flex-wrap gap-2 text-xs">
-          <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value as StatusFilter)}
-            className="rounded-lg border border-input bg-card px-2 py-1.5"
-          >
-            <option value="all">All status</option>
-            <option value="synced">Synced</option>
-            <option value="pending">Pending</option>
-            <option value="failed">Failed</option>
-          </select>
           <select
             value={fuel}
             onChange={(e) => setFuel(e.target.value)}

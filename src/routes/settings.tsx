@@ -3,8 +3,6 @@ import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { useSettingsStore } from "@/lib/stores/settings";
 import { allReceipts, getStorageEstimate } from "@/lib/db/idb";
-import { fmtTimeAgo } from "@/lib/format";
-import { useSyncStore } from "@/lib/stores/sync";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({ meta: [{ title: "Settings — FuelScan" }] }),
@@ -40,7 +38,6 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
 
 function SettingsPage() {
   const s = useSettingsStore();
-  const lastSyncAt = useSyncStore((x) => x.lastSyncAt);
   const [count, setCount] = useState(0);
   const [storage, setStorage] = useState<{ usage: number; quota: number }>({ usage: 0, quota: 0 });
 
@@ -67,9 +64,6 @@ function SettingsPage() {
             <option value="high">High</option>
           </select>
         </Row>
-        <Row label="Auto Sync" hint="Upload pending receipts when online">
-          <Toggle checked={s.autoSync} onChange={s.setAutoSync} />
-        </Row>
         <Row label="Dark Mode" hint="Use dark theme">
           <Toggle checked={s.darkMode} onChange={s.setDarkMode} />
         </Row>
@@ -85,9 +79,6 @@ function SettingsPage() {
         </Row>
         <Row label="Storage used" hint={`${(storage.quota / 1024 / 1024).toFixed(0)} MB available`}>
           <span className="text-sm font-medium tabular-nums">{(storage.usage / 1024 / 1024).toFixed(1)} MB</span>
-        </Row>
-        <Row label="Last sync">
-          <span className="text-sm font-medium">{fmtTimeAgo(lastSyncAt)}</span>
         </Row>
         <Row label="App version">
           <span className="text-sm font-medium">1.0.0</span>

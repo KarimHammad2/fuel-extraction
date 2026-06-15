@@ -2,7 +2,6 @@ export type SyncStatus = "pending" | "uploading" | "synced" | "failed";
 
 export interface ReceiptData {
   id: string; // local_id (uuid-ish)
-  remote_id?: string | null;
   receipt_number: string | null;
   station_name: string | null;
   receipt_date: string | null; // YYYY-MM-DD
@@ -19,7 +18,6 @@ export interface ReceiptData {
   address: string | null;
   merchant_phone: string | null;
   vehicle_registration: string | null;
-  image_url: string | null; // remote URL or local blob: url
   image_local_key: string | null; // key into IDB blobs store
   confidence_score: number | null;
   sync_status: SyncStatus;
@@ -28,7 +26,6 @@ export interface ReceiptData {
 }
 
 export const EMPTY_RECEIPT: Omit<ReceiptData, "id" | "created_at" | "updated_at"> = {
-  remote_id: null,
   receipt_number: null,
   station_name: null,
   receipt_date: null,
@@ -45,7 +42,6 @@ export const EMPTY_RECEIPT: Omit<ReceiptData, "id" | "created_at" | "updated_at"
   address: null,
   merchant_phone: null,
   vehicle_registration: null,
-  image_url: null,
   image_local_key: null,
   confidence_score: null,
   sync_status: "pending",
